@@ -1,0 +1,34 @@
+import numpy as np 
+def mc(x1,x2):
+    w1=1
+    w2=1
+    theta=1
+
+    output=[]
+    for i in range(len(x2)):
+        ynet=np.dot([w1,w2],[x1[i],x2[i]])
+        y=1 if ynet>=theta else 0
+        output.append(y)
+    return output
+n=int(input("entetr hiw manny value want"))
+x1=[]
+x2=[]
+
+print("enter the valuefor x1")
+for i in range(n):
+    a=int(input("entetr value"))
+    x1.append(a)
+print("enter the valuefor x2")
+for i in range(n):
+    a=int(input("entetr value"))
+    x2.append(a)
+
+
+p=mc(x1,x2)
+print("\n\n final output")
+print("x1\tx2\toutput")
+for i in range(n):
+    print(f"{x1[i]}\t{x2[i]}\t{p[i]}")
+
+    
+      

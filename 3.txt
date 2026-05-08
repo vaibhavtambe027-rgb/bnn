@@ -1,0 +1,40 @@
+import numpy as np
+x=[0,1,2,3,4,5,6,7,8,9]
+X=[]
+for i in range(len(x)):
+    n=ord(str(x[i]))
+    bin=format(n,'07b')
+    bit=[]
+    for j in bin:
+        bit.append(int(j))
+
+    X.append(bit)
+
+X=np.array(X)
+
+t=[]
+for i in range(len(X)):
+    t.append(1 if i%2==0 else 0)
+
+t=np.array(t)
+
+w=np.zeros(7)
+b=0
+lr=0.01
+
+for epoch in range(5):
+    for i in range(len(X)):
+        target=t[i]
+        y=np.dot(X[i],w)+b
+        output=1 if y>=0 else 0
+
+        e=t[i]-output
+        w=w+lr*e*X[i]
+
+        if output==1:
+            print("even")
+
+        else:
+            print("odd")
+    print("\n\n")
+

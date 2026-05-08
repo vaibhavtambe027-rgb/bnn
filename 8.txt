@@ -1,0 +1,42 @@
+import numpy as np 
+
+x=np.array([
+    [1,0,0,0],
+    [1,1,0,1],
+    [0,1,1,0],
+    [1,0,0,0] 
+])
+
+w=[]
+w.append(x[0])
+clustermap=[]
+
+vig=0.6
+for i in range(len(x)):
+    for j in range(len(w)):
+        f=0
+        andop=x[i]&w[j]
+        match=andop.sum()/x[i].sum()
+        print("matching",match)
+
+        if match>=vig:
+            f=1
+            clustermap.append(j+1)
+            
+            break
+    if f==0:
+        w.append(x[i])
+        clustermap.append(len(w))
+            
+            
+for i in range(len(x)):
+    print(f"{x[i]} matched with {clustermap[i]}")
+
+
+
+
+
+
+
+
+        

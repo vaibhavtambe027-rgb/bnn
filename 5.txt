@@ -1,0 +1,23 @@
+import numpy as np 
+
+x1=[1,1,-1]
+y1=[1,1,1]
+
+x2=[-1,-1,1]
+y2=[-1,-1,-1]
+
+w=np.outer(x1,y1)+np.outer(x2,y2)
+
+# forward call
+out1=np.where(np.dot(x1,w)>=0,1,-1)
+print(f"given input{x1} expected outpput{y1} predicted output{out1}")
+
+out2=np.where(np.dot(x2,w)>=0,1,-1)
+print(f"given input{x2} expected outpput{y2} predicted output{out2}")
+
+# backward call
+recall1=np.where(np.dot(y1,w.T)>=0,1,-1)
+print(f"given outpu{y1} expected input{x1} acutwl op;{recall1}")
+
+recall2=np.where(np.dot(y2,w.T)>=0,1,-1)
+print(f"given outpu{y2} expected input{x2} acutwl op;{recall2}")

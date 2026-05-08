@@ -1,0 +1,35 @@
+import numpy as np
+x=np.array([
+    [0,0],
+    [0,1],
+    [1,0],
+    [1,1]])
+t=np.array([
+    [0],[1],[1],[0]])
+np.random.seed(1)
+w1=np.random.rand(2,2)
+w2=np.random.rand(2,1)
+lr=0.5
+
+def sigmoid(x):
+    return 1/(1+np.exp(-x))
+def dsigmoid(x):
+    return x*(1-x)
+
+for epoch in range(20000):
+    hidden_input=np.dot(x,w1)
+    hidden_output=sigmoid(hidden_input)
+
+    final_input=np.dot(hidden_output,w2)
+    final_output=sigmoid(final_input)
+
+    e=t-final_output
+
+    d_output=e*dsigmoid(final_output)
+    e_hidden=np.dot(d_output,w2.T)
+    d_hidden=e_hidden*dsigmoid(hidden_output)
+
+    w2=w2+lr*np.dot(hidden_output.T,d_output)
+    w1=w1+lr*np.dot(x.T,d_hidden)
+print("final weighr",final_output)
+    

@@ -1,0 +1,24 @@
+x=np.array([
+    [1,1,-1,-1],
+    [-1,-1,1,1],
+    [1,-1,1,-1],
+    [-1,1,-1,1]
+])
+w=np.zeros((4,4))
+for i in range(len(x)):
+    w=w+np.outer(x[i],x[i])
+
+print(w)
+np.fill_diagonal(w,0)
+print(w)
+
+def sign(x):
+    return np.where(x>=0,1,-1)
+
+def recall(w,test):
+    x=sign(np.dot(w,test))
+    return x
+
+test=[1,1,-1,-1]
+output =recall(w,test)
+print(f"given pattern{test} recall pattern{output}")
